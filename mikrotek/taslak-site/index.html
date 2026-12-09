@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mikrotek yeni site taslağı</title>
+<meta name="claude:search" content="Taslak bir kurumsal web sitesi: hassas yüzey işleme makineleri satan bir mühendislik firması için ana sayfa, çözümler, makine kataloğu, markalar, hizmetler, iletişim ve teklif formu. Beyaz zemin, grafit ve kırmızı vurgu, honlama çapraz desenli silindir çizimi. Eski siteden yeni sayfalara adres eşleme tablosu da içerir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, calm, engineering catalogue; confident not loud.
+   IDEA: a technical drawing of a honed bore, the crosshatch that honing leaves on metal.
+   PICTURE: cut-away cylinder with honing head and crosshatch, drawn in SVG.
+   COLOUR and TYPE: white and graphite fields, one signal red accent; Archivo + IBM Plex Sans.
+   LAYOUT: sticky top bar, full-width bands, catalogue grid with filters, hash-routed pages. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111417);--ink:light-dark(#14181c,#eef1f3);--mut:light-dark(#5b646c,#a3adb5);--line:light-dark(#dfe3e6,#2a3036);--soft:light-dark(#f2f4f5,#181c20);--gr:light-dark(#1d2328,#0a0c0e);--on:#f4f6f7;--red:#d22a1f;--red2:light-dark(#b0221a,#ff5a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}h2{font-size:clamp(26px,3.2vw,36px);font-weight:700}h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.draft{background:var(--red);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px Archivo,sans-serif;letter-spacing:-.01em}
+.logo small{display:block;font:500 12px "IBM Plex Sans",sans-serif;color:var(--mut);letter-spacing:0}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:500;font-size:15px}
+nav a:hover,nav a.on{background:var(--soft)}nav a.on{color:var(--red2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:6px;border:0;background:var(--red);color:#fff;font:600 15px "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{background:var(--gr);color:var(--on)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto}
+.hero p{color:#c3cbd1;font-size:17px}.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.fig{position:relative;min-height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.brands a{background:var(--bg);padding:24px;text-decoration:none;display:block}
+.brands a:hover{background:var(--soft)}.brands b{font:800 26px Archivo,sans-serif;display:block}
+.brands span{color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:8px;padding:20px;background:var(--bg);text-decoration:none;display:flex;flex-direction:column;gap:6px}
+a.card:hover{border-color:var(--ink)}
+.card .ic{width:100%;height:110px;background:var(--soft);border-radius:6px;margin-bottom:8px;display:grid;place-items:center}
+.tag{font-size:13px;color:var(--mut)}.card p{font-size:15px;color:var(--mut);margin:0}
+.alt{background:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s}
+.steps div{border-top:3px solid var(--ink);padding-top:12px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+select,input,textarea{font:16px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.empty{padding:32px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--soft)}td.n{text-align:right;white-space:nowrap}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:12px}.crumb a{color:var(--mut)}
+.note{font-size:13px;color:var(--mut);border-left:3px solid var(--red);padding-left:10px;margin:16px 0}
+form{display:grid;gap:14px;max-width:560px}label{display:grid;gap:4px;font-weight:500;font-size:15px}
+.ok{background:var(--soft);padding:14px;border-radius:6px}
+footer{background:var(--gr);color:#c3cbd1;font-size:15px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;max-width:1240px;margin:0 auto}
+footer a{color:#fff}footer h3{color:#fff}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media(max-width:860px){.hgrid,.split,.fgrid{grid-template-columns:minmax(0,1fr)}.brands{grid-template-columns:minmax(0,1fr)}nav{margin-left:0;width:100%}.fig{min-height:300px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){#head{animation:stroke 3.2s ease-in-out infinite alternate}}
+@keyframes stroke{from{transform:translateY(-70px)}to{transform:translateY(70px)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="draft">Taslak: yayında değil. Metinler mevcut siteden alındı, güncel içerikle değiştirilecek.</div>
+<header><div class="bar">
+  <a class="logo" href="#anasayfa"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#d22a1f"/><path d="M7 25 17 9l10 16M11 19h12" stroke="#fff" stroke-width="2.4" fill="none"/></svg><span>Mikrotek<small>Makina Mühendislik</small></span></a>
+  <nav id="nav">
+    <a href="#cozumler">Çözümler</a><a href="#urunler">Ürünler</a><a href="#markalar">Markalar</a><a href="#hizmetler">Hizmetler</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a>
+  </nav>
+  <a class="btn" href="#teklif">Teklif iste</a>
+</div></header>
+<main id="app"></main>
+<footer class="band"><div class="fgrid">
+  <div><h3>Mikrotek Makina Mühendislik San. Tic. Ltd. Şti.</h3><p>Eğitim Mah. Poyraz Sk. Ertogay İş Merk. No:3 D:16<br>Kadıköy, İstanbul</p><p>+90 216 550 50 18 · +90 216 550 50 19<br>info@mikrotekmakina.com.tr</p></div>
+  <div><h3>Site</h3><p><a href="#cozumler">Çözümler</a><br><a href="#urunler">Ürünler</a><br><a href="#hizmetler">Hizmetler</a><br><a href="#haberler">Haberler</a></p></div>
+  <div><h3>Taslak</h3><p><a href="#site-haritasi">Site haritası ve eski adresler</a></p><p style="font-size:13px">© 2027 Mikrotek</p></div>
+</div></footer>
+
+<script>
+{
+const P=[
+ // Sunnen honlama
+ ["sv15","SV15","Sunnen","honlama","Dikey honlama","Otomatik dikey honlama makinesi"],
+ ["sv2000","SV2000","Sunnen","honlama","Dikey honlama","CNC dikey honlama makinesi"],
+ ["sv2400","SV2400","Sunnen","honlama","Dikey honlama","CNC dikey honlama makinesi"],
+ ["sv2500","SV2500","Sunnen","honlama","Dikey honlama","CNC dikey honlama makinesi"],
+ ["sv30","SV30","Sunnen","honlama","Dikey honlama","Dikey honlama makinesi"],
+ ["vss2","VSS2","Sunnen","honlama","Dikey honlama","Tek stroklu honlama makinesi"],
+ ["mbb1660","MBB1660","Sunnen","honlama","Yatay honlama","Manuel yatay honlama makinesi"],
+ ["sh2000","SH2000","Sunnen","honlama","Yatay honlama","Otomatik yatay honlama makinesi"],
+ ["sh5000","SH5000","Sunnen","honlama","Yatay honlama","Otomatik yatay honlama makinesi"],
+ ["hta","HTA","Sunnen","honlama","Tüp honlama","Hafif hizmet tüp honlama makinesi"],
+ ["htb","HTB","Sunnen","honlama","Tüp honlama","Hafif hizmet tüp honlama makinesi"],
+ ["htc","HTC","Sunnen","honlama","Tüp honlama","CNC tüp honlama makinesi"],
+ ["htd","HTD","Sunnen","honlama","Tüp honlama","Ağır hizmet tüp honlama makinesi"],
+ ["hte","HTE 1600W","Sunnen","honlama","Tüp honlama","Tüp honlama makinesi"],
+ ["hth","HTH","Sunnen","honlama","Tüp honlama","Üretim tipi tüp honlama makinesi"],
+ ["hts","HTS","Sunnen","honlama","Tüp honlama","CNC üretim tipi tüp honlama makinesi"],
+ ["sunnen-takim","Honlama takımları ve taşları","Sunnen","honlama","Takım ve sarf","Elde kullanılan takımlardan seri üretim başlıklarına; taşlar, aşındırıcılar, yağlar"],
+ ["sunnen-olcum","Hassas ölçüm cihazları","Sunnen","honlama","Ölçüm","Delik çapı ve geometri ölçümü için cihazlar"],
+ ["sunnen-derin","Derin delik delme","Sunnen","honlama","Delik işleme","Derin delik delme çözümleri"],
+ // Loeser
+ ["sf102","SF 102","Loeser","superfinis","Süperfiniş ataşmanı","Torna tezgâhına takılan süperfiniş ataşmanı"],
+ ["sf104","SF 104","Loeser","superfinis","Süperfiniş ataşmanı","100 mm bant genişliği, Ra 0,004 µm'ye kadar yüzey"],
+ ["sf106","SF 106 NG","Loeser","superfinis","Süperfiniş ataşmanı","Yeni nesil süperfiniş ataşmanı"],
+ ["sp380","SP 380","Loeser","superfinis","Bant zımparalama","Bant zımparalama ataşmanı"],
+ ["sp377","SP 377","Loeser","superfinis","Bant zımparalama","Bant zımparalama ataşmanı"],
+ ["sp374","SP 374","Loeser","superfinis","Bant zımparalama","Bant zımparalama ataşmanı"],
+ ["loeser-sfm","Süperfiniş makinaları","Loeser","superfinis","Makina","Seri üretim için süperfiniş makinaları"],
+ ["loeser-capak","Çapak alma makinaları","Loeser","capak","Makina","Otomatik çapak alma"],
+ ["loeser-jant","Jant taşlama makinaları","Loeser","taslama","Makina","Jant yüzeyi taşlama ve parlatma"],
+ ["loeser-makara","Makaralı taşlama makinaları","Loeser","taslama","Makina","Makara ve merdane taşlama"],
+ ["loeser-yuzey","Yüzey taşlama makinaları","Loeser","taslama","Makina","Düz yüzey taşlama"],
+ ["loeser-puntasiz","Puntasız silindirik taşlama","Loeser","taslama","Makina","Çubuk ve mil gibi silindirik parçalar"],
+ // Stahli
+ ["flm","FLM 505–1255","Stahli","lepleme","Düz yüzey honlama","Tek yüzey düz honlama makinesi"],
+ ["zl501","ZL 501 GIII","Stahli","lepleme","Düz yüzey honlama","Çift yüzey düz honlama makinesi"],
+ ["dlm","DLM 505–1205","Stahli","lepleme","Düz yüzey honlama","Çift yüzey düz honlama makinesi"],
+ ["stahli-lep","Lepleme ve polisaj makinaları","Stahli","lepleme","Makina","Hassas düzlük için lepleme"],
+ ["stahli-sil","Silindirik polisaj","Stahli","lepleme","Makina","Silindirik parçalarda polisaj"],
+ ["stahli-sarf","Sarf malzemeleri","Stahli","lepleme","Takım ve sarf","Diskler, aşındırıcılar ve sıvılar"]
+];
+const C={
+ honlama:["Honlama","Silindirik deliklerde hassas çap, geometri ve yüzey kalitesi. Dikey, yatay ve tüp honlama.","Kısa üretim süresi, yüksek kalite, düşük yatırım. Uzun deliklerde eşit kuvvet dağılımı, ısıdan kaynaklı malzeme hasarı yok."],
+ superfinis:["Süperfiniş ve bant zımparalama","Torna tezgâhına takılan ataşmanlarla Ra 0,004 µm'ye kadar yüzey. Taş izleri olmadan, kısa çevrim süresiyle.","Bant, titreşen elastomer bir makara ile parçaya bastırılır ve su ya da emülsiyonla soğutulur. Krom, alüminyum, bakır, seramik; merdane, piston, valf parçaları."],
+ taslama:["Taşlama","Jant, makara, düz yüzey ve puntasız silindirik taşlama makinaları.","Loeser'in taşlama çözümleri seri üretim ve özel parçalar için."],
+ lepleme:["Lepleme ve düz yüzey honlama","Tek ve çift yüzey düz honlama, lepleme ve polisaj ile mikron düzeyinde düzlük.","Stahli, 1991'den beri elmas diskle temiz lepleme yapıyor."],
+ capak:["Çapak alma","İşlenmiş parçalarda otomatik çapak alma.","Loeser çapak alma teknolojisi."]
+};
+const B={
+ Sunnen:["ABD, 1924'ten beri","Honlama makineleri, takımlar, taşlar, yağlar ve ölçüm cihazları. Mikrotek, 2005'ten beri Sunnen'in Türkiye yetkili temsilcisi.","Merkezi St. Louis'de; İsviçre, İngiltere ve İtalya'da tesisleri var. Makine, aşındırıcı, ölçüm ve yağı tek elden sunar; Sunnen takımları başka üreticilerin makinelerinde de kullanılır."],
+ Loeser:["Almanya, 1934'ten beri","Süperfiniş ve bant zımparalama ataşmanları, taşlama, çapak alma ve süperfiniş makinaları.","Ludwig Löser'in kurduğu firma ilk taşınabilir bantlı taşlama makinesini geliştirdi. Bugün Speyer'de 12.000 m² tesiste üretim yapıyor."],
+ Stahli:["İsviçre, 1969'dan beri","Lepleme, düz yüzey honlama ve silindirik polisaj makinaları, sarf malzemeleri.","Pieterlen merkezli; İsviçre, Almanya ve ABD'de tesisleri var. İlk tam otomatik FLM 1000 düz yüzey honlama makinesini 2005'te üretti."]
+};
+const spec104=[["Maks. bant genişliği","100 mm"],["Salınım hızı","0–2.500 strok/dk"],["Standart salınım stroku","3 mm"],["Hava basıncı","6 bar"],["Maks. temas basıncı","20 kp"],["Bant hızı","1–26 cm/dk"],["Yüzey pürüzlülüğü","Ra 0,004 µm'ye kadar"],["Gerilim","230 V"],["Ölçüler (U×G×Y)","600 × 250 × 380 mm"],["Ağırlık","25 kg"]];
+const OLD=[["/","#anasayfa"],["/hakkimizda/","#hakkimizda"],["/iletisim/","#iletisim"],["/sunnen-hakkinda/","#marka-sunnen"],["/loeser/ , /loeser-hakkinda/","#marka-loeser"],["/stahli/ , /stahli-hakkinda/","#marka-stahli"],["/dikey-honlama/ , /yatay-honlama/ , /tup-honlama/","#cozum-honlama"],["/takimlar-taslar/ ve 5 alt sayfa","#urunler (Sunnen, takım ve sarf)"],["/hassas-olcum-cihazlari/ , /derin-delik-delme/","#urunler (Sunnen)"],["/sf-102.../ , /sf-104.../ , /sf-106.../","#urun-sf102, #urun-sf104, #urun-sf106"],["/sp-374.../ , /sp-377/ , /sp-380/","#urun-sp374, #urun-sp377, #urun-sp380"],["/superfinis-teknolojisi/ , /bant-zimparalama-teknolojisi/","#cozum-superfinis"],["/capak-alma/ , /capak-alma-teknolojisi/","#cozum-capak"],["/jant-.../ , /makarali-.../ , /yuzey-taslama-.../ , /puntasiz-.../","#cozum-taslama"],["/lepleme-ve-polisaj/ , /duz-yuzey-honlama/ , /silindirik-polisaj/ , /sarf-malzemeleri/","#cozum-lepleme"],["/sunnen-brosur/ , /brosurler/ , /stahli-brosurler/","#brosurler"],["/cubuklarin-gecisli-krom.../ , /yenilikci-gecisli-sertlestirme.../","Kaldırılması önerilir (içerik eski)"],["/emohannover2019/ , /maktekfuar2018/ , /hello-world-2/","#haberler"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const ico=(k)=>{const m={honlama:'<circle cx="60" cy="40" r="26" fill="none" stroke="currentColor" stroke-width="3"/><path d="M42 22l36 36M42 58l36-36" stroke="#d22a1f" stroke-width="1.5" opacity=".7"/><rect x="56" y="4" width="8" height="30" fill="currentColor"/>',superfinis:'<circle cx="60" cy="40" r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 70 C40 60 80 60 100 70" stroke="#d22a1f" stroke-width="4" fill="none"/><rect x="50" y="62" width="20" height="10" fill="currentColor"/>',taslama:'<circle cx="60" cy="38" r="24" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="4 3"/><rect x="20" y="66" width="80" height="6" fill="#d22a1f"/>',lepleme:'<ellipse cx="60" cy="44" rx="40" ry="14" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="60" cy="34" rx="40" ry="14" fill="none" stroke="#d22a1f" stroke-width="2"/>',capak:'<path d="M20 60h80M30 60l10-24h40l10 24" stroke="currentColor" stroke-width="3" fill="none"/><path d="M40 36l-6-8M80 36l6-8" stroke="#d22a1f" stroke-width="3"/>'};return `<div class="ic"><svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true">${m[k]||m.honlama}</svg></div>`};
+const card=p=>`<a class="card" href="#urun-${p[0]}">${ico(p[3])}<span class="tag">${esc(p[2])} · ${esc(p[4])}</span><h3>${esc(p[1])}</h3><p>${esc(p[5])}</p></a>`;
+const heroSvg=`<svg viewBox="0 0 520 400" role="img" aria-label="Honlanmış bir silindir deliğinin kesit çizimi, içinde honlama başlığı ve çapraz desen">
+ <defs><pattern id="x" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 9h18" stroke="#8c99a3" stroke-width=".8"/></pattern><pattern id="y" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><path d="M0 9h18" stroke="#8c99a3" stroke-width=".8"/></pattern>
+ <linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#3a444c"/><stop offset=".5" stop-color="#6b7882"/><stop offset="1" stop-color="#2c343a"/></linearGradient><linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#cfd6db"/><stop offset=".5" stop-color="#f4f6f7"/><stop offset="1" stop-color="#aab4bb"/></linearGradient></defs>
+ <rect x="60" y="40" width="400" height="330" rx="6" fill="url(#m)"/>
+ <rect x="170" y="40" width="180" height="330" fill="#20272c"/>
+ <rect x="178" y="40" width="164" height="330" fill="#cdd4d9"/><rect x="178" y="40" width="164" height="330" fill="url(#x)"/><rect x="178" y="40" width="164" height="330" fill="url(#y)"/>
+ <rect x="178" y="40" width="20" height="330" fill="#000" opacity=".18"/>
+ <g id="head"><rect x="250" y="-40" width="20" height="200" fill="url(#s)"/><rect x="222" y="150" width="76" height="100" rx="4" fill="url(#s)"/><rect x="214" y="162" width="10" height="76" fill="#d22a1f"/><rect x="296" y="162" width="10" height="76" fill="#d22a1f"/></g>
+ <path d="M60 390h400" stroke="#8c99a3" stroke-width="1"/><path d="M178 384v12M342 384v12" stroke="#8c99a3"/><text x="260" y="384" fill="#c3cbd1" font-size="13" text-anchor="middle" font-family="IBM Plex Sans">Ø ± 0,002 mm</text>
+ <text x="470" y="60" fill="#c3cbd1" font-size="13" font-family="IBM Plex Sans">Honlama</text><text x="470" y="78" fill="#c3cbd1" font-size="13" font-family="IBM Plex Sans">çapraz deseni</text><path d="M466 70h-90" stroke="#d22a1f"/>
+</svg>`;
+const V={};
+V.anasayfa=()=>`<section class="hero band"><div class="hgrid"><div><h1>Hassas yüzey işlemede doğru makine ve kalıcı destek</h1><p>Honlama, süperfiniş, taşlama ve lepleme çözümleri. Sunnen, Loeser ve Stahli'nin Türkiye temsilcisi olarak makine seçiminden operatör eğitimine kadar yanınızdayız.</p><div class="row"><a class="btn" href="#teklif">Teklif iste</a><a class="btn ghost" href="#cozumler">Çözümleri incele</a></div></div><div class="fig">${heroSvg}</div></div></section>
+<section class="band"><div class="wrap"><h2>Temsil ettiğimiz markalar</h2><div class="brands">${Object.keys(B).map(k=>`<a href="#marka-${k.toLowerCase()}"><b>${k}</b><span>${B[k][0]}. ${B[k][1]}</span></a>`).join('')}</div></div></section>
+<section class="band alt"><div class="wrap"><h2>Ne yapmak istiyorsunuz?</h2><div class="grid">${Object.keys(C).map(k=>`<a class="card" href="#cozum-${k}">${ico(k)}<h3>${C[k][0]}</h3><p>${C[k][1]}</p></a>`).join('')}</div></div></section>
+<section class="band"><div class="wrap split"><div><h2>Satın almadan önce ve sonra</h2><p>Yıllık üretim ihtiyacınıza göre doğru makineyi birlikte belirleriz. Demo ve deneme işleme imkânı sunarız. Kurulumdan sonra bakım, yedek parça ve operatör eğitimiyle istenen kaliteye ulaşana kadar destek veririz.</p><a class="btn ghost" href="#hizmetler">Hizmetlerimiz</a></div><div class="steps">${["Danışmanlık","Demo ve test","Kurulum ve eğitim","Bakım ve yedek parça"].map(s=>`<div><h3>${s}</h3></div>`).join('')}</div></div></section>`;
+V.cozumler=()=>`<section class="band"><div class="wrap"><h1>Çözümler</h1><p>İşleminize göre başlayın; uygun makine ve markayı biz önerelim.</p><div class="grid">${Object.keys(C).map(k=>`<a class="card" href="#cozum-${k}">${ico(k)}<h3>${C[k][0]}</h3><p>${C[k][1]}</p></a>`).join('')}</div></div></section>`;
+const cozum=k=>{const c=C[k],ps=P.filter(p=>p[3]===k);return `<section class="band"><div class="wrap"><div class="crumb"><a href="#cozumler">Çözümler</a> / ${c[0]}</div><div class="split"><div><h1>${c[0]}</h1><p>${c[1]}</p><p>${c[2]}</p><a class="btn" href="#teklif">Bu işlem için teklif iste</a></div><div class="fig" style="min-height:240px;display:grid;place-items:center;background:var(--soft);border-radius:8px">${ico(k).replace('class="ic"','style="transform:scale(2)"')}</div></div></div></section><section class="band alt"><div class="wrap"><h2>Makineler ve ürünler</h2><div class="grid">${ps.map(card).join('')}</div></div></section>`};
+V.urunler=()=>`<section class="band"><div class="wrap"><h1>Ürünler</h1><div class="filters"><select id="fb" aria-label="Marka"><option value="">Tüm markalar</option>${Object.keys(B).map(b=>`<option>${b}</option>`).join('')}</select><select id="fc" aria-label="İşlem"><option value="">Tüm işlemler</option>${Object.keys(C).map(k=>`<option value="${k}">${C[k][0]}</option>`).join('')}</select><input id="fq" type="search" placeholder="Model ara, ör. SV2000" aria-label="Model ara"></div><div id="list" class="grid"></div></div></section>`;
+const urun=id=>{const p=P.find(x=>x[0]===id);if(!p)return V.urunler();const sp=id==="sf104"?`<h2>Teknik özellikler</h2><div class="scroll"><table class="stack"><thead><tr><th>Özellik</th><th>Değer</th></tr></thead><tbody>${spec104.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('')}</tbody></table></div><p class="note">Elektrik panosu ve torna takım tutucu bağlantısı dahildir, soğutma ünitesi dahil değildir. Almanya'da üretilir; demo ve test yapılabilir.</p>`:`<p class="note">Bu model için teknik özellikler, fotoğraf ve broşür güncel materyalden eklenecek.</p>`;return `<section class="band"><div class="wrap"><div class="crumb"><a href="#urunler">Ürünler</a> / <a href="#marka-${p[2].toLowerCase()}">${p[2]}</a> / ${esc(p[1])}</div><div class="split"><div><span class="tag">${p[2]} · ${p[4]}</span><h1>${esc(p[1])}</h1><p>${esc(p[5])}</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#teklif">Teklif iste</a><a class="btn ghost" href="#brosurler">Broşür</a></div></div><div class="fig" style="min-height:260px;display:grid;place-items:center;background:var(--soft);border-radius:8px">${ico(p[3]).replace('class="ic"','style="transform:scale(2)"')}</div></div>${sp}</div></section><section class="band alt"><div class="wrap"><h2>Benzer ürünler</h2><div class="grid">${P.filter(x=>x[4]===p[4]&&x[0]!==id).slice(0,4).map(card).join('')}</div></div></section>`};
+V.markalar=()=>`<section class="band"><div class="wrap"><h1>Markalar</h1><div class="brands">${Object.keys(B).map(k=>`<a href="#marka-${k.toLowerCase()}"><b>${k}</b><span>${B[k][0]}. ${B[k][1]}</span></a>`).join('')}</div></div></section>`;
+const marka=k=>{const b=B[k];return `<section class="band"><div class="wrap"><div class="crumb"><a href="#markalar">Markalar</a> / ${k}</div><h1>${k}</h1><p class="tag">${b[0]}</p><p>${b[1]}</p><p>${b[2]}</p></div></section><section class="band alt"><div class="wrap"><h2>${k} ürünleri</h2><div class="grid">${P.filter(p=>p[2]===k).map(card).join('')}</div></div></section>`};
+V.hizmetler=()=>`<section class="band"><div class="wrap"><h1>Hizmetler</h1><p>Makine satın almadan önce başlayan, üretim kalitesi istenen düzeye gelene kadar süren destek.</p><div class="grid">${[["Satış öncesi danışmanlık","Üretici uzmanlarıyla birlikte yıllık üretim ihtiyacınıza uygun makine özelliklerini belirleriz."],["Demo ve deneme işleme","Parçanızı önceden deneyerek sonucu görmenizi sağlarız."],["Kurulum ve operatör eğitimi","Üretim kalitesi istenen düzeye ulaşana kadar operatörlerinizi eğitiriz."],["Bakım ve servis","Periyodik bakım ve arıza desteği."],["Yedek parça ve sarf","Takım, taş, aşındırıcı, yağ ve yedek parça tedariki."]].map(h=>`<div class="card"><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('')}</div></div></section>`;
+V.hakkimizda=()=>`<section class="band"><div class="wrap split"><div><h1>Hakkımızda</h1><p>Mikrotek Makina Mühendislik 2005 yılında kuruldu ve Sunnen Products Company'nin Türkiye yetkili temsilcisidir. Bugün Loeser ve Stahli ile birlikte honlama, süperfiniş, taşlama ve lepleme alanlarında hizmet veriyoruz.</p><p>Satın alma öncesinde üretici uzmanlarıyla birlikte danışmanlık veriyor; sonrasında bakım, yedek parça ve operatör eğitimiyle destek oluyoruz.</p></div><div class="fig" style="min-height:300px">${heroSvg}</div></div></section>`;
+V.haberler=()=>`<section class="band"><div class="wrap"><h1>Haberler ve fuarlar</h1><p class="note">Mevcut sitedeki son haber 2019'dan. Yeni sitede güncel fuar ve haberlerle başlanması önerilir.</p><div class="grid">${[["2019","EMO Hannover 2019 fuarına katıldık"],["2018","MAKTEK fuarına katıldık"]].map(n=>`<div class="card"><span class="tag">${n[0]}</span><h3>${n[1]}</h3></div>`).join('')}</div></div></section>`;
+V.brosurler=()=>`<section class="band"><div class="wrap"><h1>Broşürler</h1><p>Marka ve ürün broşürleri burada PDF olarak indirilebilir olacak.</p><div class="grid">${Object.keys(B).map(k=>`<div class="card"><h3>${k} broşürleri</h3><p>Güncel PDF'ler eklenecek.</p></div>`).join('')}</div></div></section>`;
+V.iletisim=()=>`<section class="band"><div class="wrap split"><div><h1>İletişim</h1><p><b>Mikrotek Makina Mühendislik San. Tic. Ltd. Şti.</b><br>Eğitim Mah. Poyraz Sk. Ertogay İş Merk. No:3 D:16<br>Kadıköy, İstanbul</p><p>Telefon: +90 216 550 50 18<br>Telefon: +90 216 550 50 19<br>E-posta: info@mikrotekmakina.com.tr</p></div><div>${form()}</div></div></section>`;
+const form=()=>`<h2>Teklif ve bilgi talebi</h2><form id="frm"><label>Ad soyad<input required name="ad" autocomplete="name"></label><label>Firma<input name="firma" autocomplete="organization"></label><label>E-posta<input required type="email" name="ep" autocomplete="email"></label><label>Telefon<input type="tel" name="tel" autocomplete="tel"></label><label>İlgilendiğiniz işlem<select name="is"><option>Seçiniz</option>${Object.keys(C).map(k=>`<option>${C[k][0]}</option>`).join('')}</select></label><label>Mesajınız<textarea name="m" rows="4" placeholder="Parça, malzeme, adet, istenen yüzey kalitesi..."></textarea></label><button class="btn" type="submit">Gönder</button><div id="ok" aria-live="polite"></div></form>`;
+V.teklif=()=>`<section class="band"><div class="wrap">${form()}</div></section>`;
+V["site-haritasi"]=()=>`<section class="band"><div class="wrap"><h1>Site haritası</h1><p>Yeni sitenin sayfa yapısı ve mevcut sitedeki yaklaşık 45 sayfanın yeni karşılıkları. Yayına alınırken eski adresler bu tabloya göre yönlendirilir, böylece Google'daki kayıtlar kaybolmaz.</p>
+<div class="split" style="margin:24px 0"><div><h2>Yeni yapı</h2><p>Ana sayfa<br>Çözümler: ${Object.values(C).map(c=>c[0]).join(', ')}<br>Ürünler: marka ve işleme göre filtrelenebilir katalog, ${P.length} kayıt<br>Markalar: Sunnen, Loeser, Stahli<br>Hizmetler<br>Hakkımızda<br>Haberler ve fuarlar<br>Broşürler<br>İletişim ve teklif formu</p></div><div><h2>Mevcut sitede gözlenenler</h2><p>Menü markaya göre kurulu, işleme göre değil. Makine sayfalarının çoğunda yalnızca model adı var, açıklama veya teknik özellik yok. Son haber ve telif yılı 2019. Sayfa açıklamaları (meta) boş. Sadece Türkçe.</p></div></div>
+<h2>Eski adres → yeni sayfa</h2><div class="scroll"><table class="stack"><thead><tr><th>Mevcut adres</th><th>Yeni sayfa</th></tr></thead><tbody>${OLD.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div></div></section>`;
+const app=document.getElementById('app');
+function draw(){const fb=document.getElementById('fb').value,fc=document.getElementById('fc').value,q=document.getElementById('fq').value.trim().toLowerCase();const r=P.filter(p=>(!fb||p[2]===fb)&&(!fc||p[3]===fc)&&(!q||(p[1]+' '+p[5]+' '+p[4]).toLowerCase().includes(q)));document.getElementById('list').innerHTML=r.length?r.map(card).join(''):'<div class="empty">Bu filtrelere uyan ürün yok. Filtreleri temizleyin ya da bize sorun.</div>'}
+function route(){const h=(location.hash||'#anasayfa').slice(1);let html;
+ if(h.startsWith('cozum-')&&C[h.slice(6)])html=cozum(h.slice(6));
+ else if(h.startsWith('urun-'))html=urun(h.slice(5));
+ else if(h.startsWith('marka-')){const k=Object.keys(B).find(b=>b.toLowerCase()===h.slice(6));html=k?marka(k):V.markalar()}
+ else html=(V[h]||V.anasayfa)();
+ app.innerHTML=html;window.scrollTo(0,0);
+ const sec=h.split('-')[0];document.querySelectorAll('#nav a').forEach(a=>{const t=a.getAttribute('href').slice(1);a.classList.toggle('on',t===h||(sec==='cozum'&&t==='cozumler')||(sec==='urun'&&t==='urunler')||(sec==='marka'&&t==='markalar'))});
+ if(document.getElementById('list')){['fb','fc','fq'].forEach(i=>document.getElementById(i).addEventListener('input',draw));draw()}
+ const f=document.getElementById('frm');if(f)f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').innerHTML='<p class="ok">Taslak: form şu an bir yere gönderilmiyor. Yayındaki sitede bu talep info@mikrotekmakina.com.tr adresine iletilecek.</p>'});
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
