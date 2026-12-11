@@ -38,7 +38,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .mi small{display:block;font:12px "PT Sans",sans-serif;color:var(--mut)}
 .mi>button:hover,.mi>a:hover,.mi.on>button,.mi.on>a{background:var(--soft);color:var(--red2)}
 .drop{display:none;position:absolute;left:0;top:100%;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--red);box-shadow:0 14px 30px rgba(0,0,0,.12);padding:18px;gap:24px;z-index:10}
-.mi.open .drop{display:grid;grid-auto-flow:column}
+.mi.open .drop{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;width:max-content}
 .drop h4{margin:0 0 6px;font:700 14px "PT Sans",sans-serif;color:var(--mut)}
 .drop a{display:block;text-decoration:none;padding:6px 0;white-space:nowrap;font-size:15px}.drop a:hover{color:var(--red2)}
 .burger{display:none}
@@ -80,7 +80,7 @@ footer{background:var(--grey);color:#cfcfcf;font-size:15px;border-top:4px solid 
 .fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;padding-block:40px}
 .copy{border-top:1px solid rgba(255,255,255,.12);padding:14px 0;font-size:13px}
 .scroll{overflow-x:auto}
-@media(max-width:900px){.brands,.two,.fg{grid-template-columns:minmax(0,1fr)}.burger{display:inline-flex}.menu .wrap{display:none;flex-direction:column}.menu.show .wrap{display:flex}.mi>button,.mi>a{border:0;border-bottom:1px solid var(--line);text-align:left;width:100%;box-sizing:border-box}.drop{position:static;box-shadow:none;border:0;padding:6px 26px 12px}.mi.open .drop{grid-auto-flow:row}.drop a{white-space:normal}.pg{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:900px){.brands,.two,.fg{grid-template-columns:minmax(0,1fr)}.burger{display:inline-flex}.menu .wrap{display:none;flex-direction:column}.menu.show .wrap{display:flex}.mi>button,.mi>a{border:0;border-bottom:1px solid var(--line);text-align:left;width:100%;box-sizing:border-box}.drop{position:static;box-shadow:none;border:0;padding:6px 26px 12px}.mi.open .drop{grid-auto-flow:row;grid-auto-columns:auto;width:auto}.drop a{white-space:normal}.pg{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:600px){.logo img{height:50px}.strip .wrap{gap:16px}table{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.pan{animation:pan 24s ease-in-out infinite alternate}}
 @keyframes pan{from{transform:translateX(0)}to{transform:translateX(-60px)}}
